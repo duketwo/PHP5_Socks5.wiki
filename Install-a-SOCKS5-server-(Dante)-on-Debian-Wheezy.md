@@ -5,9 +5,9 @@
 ```
 # apt-get install make gcc
 # cd /usr/src
-# wget http://www.inet.no/dante/files/dante-1.4.0.tar.gz 
-# tar xvfz dante-1.4.0.tar.gz
-# cd dante-1.4.0
+# wget http://www.inet.no/dante/files/dante-1.4.1.tar.gz 
+# tar xvfz dante-1.4.1.tar.gz
+# cd dante-1.4.1
 # ./configure \
 --prefix=/usr \
 --sysconfdir=/etc \
