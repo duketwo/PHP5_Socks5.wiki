@@ -219,3 +219,8 @@ protocol: tcp udp
 
 
 ```
+
+## Use Curl to verifiy the socks5 is working and using the correct ip
+```
+# curl --socks5 USERNAME:PASSWORD@HOSTNAME:31337 http://whoer.net/ip
+```
