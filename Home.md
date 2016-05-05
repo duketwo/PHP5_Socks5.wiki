@@ -182,7 +182,43 @@ socks pass {
 # /etc/init.d/sockd start
 ```
 
-## Example Conf with rotation: same-same
+
+## Example Conf with rotation: same-same (sockd 1.4.1)
+
+```
+ocksmethod: username
+internal: venet0:0 port = 31337
+external: venet0:0
+external.rotation: same-same
+client pass {
+from: 0.0.0.0/0 port 1-65535 to: 0.0.0.0/0
+}
+socks pass {
+from: 0.0.0.0/0 to: 0.0.0.0/0
+socksmethod: username
+user: sally
+protocol: tcp udp
+}
+
+
+
+```
+
+socksmethod: username
+internal: venet0:0 port = 31337
+external: venet0:0
+external.rotation: same-same
+client pass {
+from: 0.0.0.0/0 port 1-65535 to: 0.0.0.0/0
+}
+socks pass {
+from: 0.0.0.0/0 to: 0.0.0.0/0
+socksmethod: username
+user: sally
+protocol: tcp udp
+}
+
+## Example Conf with rotation: same-same (old sockd versions)
 
 ```
 method: username
@@ -216,11 +252,15 @@ method: username
 user: VALID_LINUX_USER
 protocol: tcp udp
 }
-
-
 ```
 
+## Create no shell user
+```
+# useradd -s /sbin/nologin VALID_LINUX_USER
+# passwd VALID_LINUX_USER
+```
 ## Use Curl to verifiy the socks5 is working and using the correct ip
 ```
 # curl --socks5 USERNAME:PASSWORD@HOSTNAME:31337 http://whoer.net/ip
 ```
+
