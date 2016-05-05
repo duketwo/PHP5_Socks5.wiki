@@ -186,7 +186,7 @@ socks pass {
 ## Example Conf with rotation: same-same (sockd 1.4.1)
 
 ```
-ocksmethod: username
+socksmethod: username
 internal: venet0:0 port = 31337
 external: venet0:0
 external.rotation: same-same
