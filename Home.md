@@ -264,3 +264,37 @@ protocol: tcp udp
 # curl --socks5 USERNAME:PASSWORD@HOSTNAME:31337 http://whoer.net/ip
 ```
 
+## Install tor
+```
+# apt-get install tor
+```
+
+## Server chaining dante -> tor
+```
+socksmethod: username
+internal: venet0:0 port = 31337
+external: venet0:0
+external.rotation: same-same
+client pass {
+from: 0.0.0.0/0 port 1-65535 to: 0.0.0.0/0
+}
+socks pass {
+from: 0.0.0.0/0 to: 0.0.0.0/0
+socksmethod: username
+user: sally
+protocol: tcp udp
+}
+
+#forwarding route to SOCKS server (which supports both SOCKS version 4 and 5)
+route {
+        from: 0.0.0.0/0 to: 0.0.0.0/0 via: 127.0.0.1 port = 9050
+        proxyprotocol: socks_v4 socks_v5
+        command: connect
+        protocol: tcp #udp not supported
+        method: none
+}
+
+
+
+```
+
