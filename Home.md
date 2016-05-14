@@ -298,3 +298,13 @@ route {
 
 ```
 
+## Tor Strict Entry/Exitnodes
+```
+
+
+StrictNodes 1
+ExitNodes {de}
+EntryNodes {de},{fr},{nl}
+
+
+```
